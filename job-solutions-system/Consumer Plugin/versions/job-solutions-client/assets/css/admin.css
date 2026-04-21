@@ -1,0 +1,1818 @@
+/**
+ * Job Solutions Client - Premium Admin Styles
+ * Design synced with main Job Solutions System plugin
+ * @version 1.1.0
+ */
+
+/* ==========================================================================
+   Design System - CSS Variables (Synced with Main Plugin)
+   ========================================================================== */
+
+:root {
+    /* Primary Colors */
+    --jssc-primary: #6366f1;
+    --jssc-primary-light: #818cf8;
+    --jssc-primary-dark: #4f46e5;
+    --jssc-primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+
+    /* Secondary Colors */
+    --jssc-secondary: #64748b;
+    --jssc-secondary-light: #94a3b8;
+
+    /* Status Colors */
+    --jssc-success: #10b981;
+    --jssc-success-light: #34d399;
+    --jssc-success-bg: #ecfdf5;
+    --jssc-success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+    --jssc-danger: #ef4444;
+    --jssc-danger-light: #f87171;
+    --jssc-danger-bg: #fef2f2;
+    --jssc-danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+
+    --jssc-warning: #f59e0b;
+    --jssc-warning-light: #fbbf24;
+    --jssc-warning-bg: #fffbeb;
+    --jssc-warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+
+    --jssc-info: #3b82f6;
+    --jssc-info-light: #60a5fa;
+    --jssc-info-bg: #eff6ff;
+    --jssc-info-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+
+    /* Neutral Colors */
+    --jssc-white: #ffffff;
+    --jssc-gray-50: #f9fafb;
+    --jssc-gray-100: #f3f4f6;
+    --jssc-gray-200: #e5e7eb;
+    --jssc-gray-300: #d1d5db;
+    --jssc-gray-400: #9ca3af;
+    --jssc-gray-500: #6b7280;
+    --jssc-gray-600: #4b5563;
+    --jssc-gray-700: #374151;
+    --jssc-gray-800: #1f2937;
+    --jssc-gray-900: #111827;
+
+    /* Typography */
+    --jssc-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --jssc-font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+    /* Shadows */
+    --jssc-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --jssc-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --jssc-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --jssc-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --jssc-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --jssc-shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+
+    /* Border Radius */
+    --jssc-radius-sm: 6px;
+    --jssc-radius: 10px;
+    --jssc-radius-lg: 16px;
+    --jssc-radius-xl: 24px;
+    --jssc-radius-full: 9999px;
+
+    /* Transitions */
+    --jssc-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --jssc-transition-slow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --jssc-transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+.jssc-settings-wrap {
+    font-family: var(--jssc-font-sans);
+    max-width: 100%;
+    margin: 20px 20px 20px 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.jssc-settings-wrap * {
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+/* ==========================================================================
+   Dashboard Layout
+   ========================================================================== */
+
+.jssc-dashboard {
+    display: flex;
+    gap: 24px;
+    min-height: calc(100vh - 100px);
+}
+
+/* Sidebar Navigation */
+.jssc-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.jssc-sidebar-inner {
+    position: sticky;
+    top: 52px;
+    background: var(--jssc-white);
+    border-radius: var(--jssc-radius-lg);
+    box-shadow: var(--jssc-shadow-lg);
+    overflow: hidden;
+}
+
+/* Logo/Header */
+.jssc-sidebar-header {
+    padding: 24px;
+    background: var(--jssc-primary-gradient);
+    text-align: center;
+}
+
+.jssc-sidebar-logo {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--jssc-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    backdrop-filter: blur(10px);
+}
+
+.jssc-sidebar-logo .dashicons {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    color: var(--jssc-white);
+}
+
+.jssc-sidebar-title {
+    color: var(--jssc-white);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.jssc-sidebar-version {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 3px 10px;
+    border-radius: var(--jssc-radius-full);
+    font-size: 11px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+/* Navigation */
+.jssc-nav {
+    padding: 12px;
+}
+
+.jssc-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--jssc-radius);
+    color: var(--jssc-gray-600);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: var(--jssc-transition);
+    margin-bottom: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.jssc-nav-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--jssc-primary);
+    transform: scaleY(0);
+    transition: var(--jssc-transition);
+}
+
+.jssc-nav-item:hover {
+    background: var(--jssc-gray-50);
+    color: var(--jssc-gray-800);
+}
+
+.jssc-nav-item:hover::before {
+    transform: scaleY(1);
+}
+
+.jssc-nav-item.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+    color: var(--jssc-primary);
+}
+
+.jssc-nav-item.active::before {
+    transform: scaleY(1);
+}
+
+.jssc-nav-item .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    transition: var(--jssc-transition);
+}
+
+.jssc-nav-item:hover .dashicons {
+    transform: scale(1.1);
+}
+
+.jssc-nav-divider {
+    height: 1px;
+    background: var(--jssc-gray-200);
+    margin: 12px 0;
+}
+
+/* Main Content */
+.jssc-main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+
+.jssc-card {
+    background: var(--jssc-white);
+    border-radius: var(--jssc-radius-lg);
+    box-shadow: var(--jssc-shadow-lg);
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: var(--jssc-transition);
+}
+
+.jssc-card:hover {
+    box-shadow: var(--jssc-shadow-xl);
+}
+
+.jssc-card-header {
+    padding: 20px 28px;
+    background: var(--jssc-primary-gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Specific fix for Color Settings Card to ensure border-radius is respected even with visible overflow */
+.jssc-card-settings-colors {
+    border-radius: var(--jssc-radius-lg) !important;
+}
+
+.jssc-card-settings-colors .jssc-card-header {
+    border-top-left-radius: var(--jssc-radius-lg);
+    border-top-right-radius: var(--jssc-radius-lg);
+}
+
+.jssc-card-settings-colors .jssc-card-footer {
+    border-bottom-left-radius: var(--jssc-radius-lg);
+    border-bottom-right-radius: var(--jssc-radius-lg);
+}
+
+.jssc-card-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.jssc-card-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--jssc-white);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.jssc-card-header .dashicons {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+}
+
+.jssc-card-body {
+    padding: 28px;
+}
+
+.jssc-card-footer {
+    padding: 20px 28px;
+    background: var(--jssc-gray-50);
+    border-top: 1px solid var(--jssc-gray-200);
+}
+
+/* ==========================================================================
+   Connection Status Card
+   ========================================================================== */
+
+.jssc-status-card {
+    margin-bottom: 28px;
+    border-radius: var(--jssc-radius-lg);
+    overflow: hidden;
+}
+
+.jssc-status-content {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px;
+    background: var(--jssc-white);
+}
+
+.jssc-status-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.jssc-status-icon .dashicons {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    color: var(--jssc-white);
+}
+
+.jssc-status-connected .jssc-status-icon {
+    background: var(--jssc-success-gradient);
+    animation: pulse-success 2s infinite;
+}
+
+.jssc-status-disabled .jssc-status-icon {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+}
+
+.jssc-status-unknown .jssc-status-icon {
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+    box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+}
+
+.jssc-status-error .jssc-status-icon,
+.jssc-status-blocked .jssc-status-icon,
+.jssc-status-not_configured .jssc-status-icon {
+    background: var(--jssc-warning-gradient);
+    animation: pulse-warning 2s infinite;
+}
+
+@keyframes pulse-success {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes pulse-warning {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+    }
+}
+
+.jssc-status-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--jssc-gray-800);
+}
+
+.jssc-status-message {
+    margin: 0;
+    color: var(--jssc-gray-500);
+    font-size: 14px;
+}
+
+.jssc-connection-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.jssc-connection-stats span {
+    font-size: 14px;
+    color: var(--jssc-gray-600);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.jssc-connection-stats strong {
+    color: var(--jssc-gray-800);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.jssc-access-badge {
+    padding: 6px 16px;
+    border-radius: var(--jssc-radius-full);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.jssc-access-full {
+    background: var(--jssc-success-bg);
+    color: #059669 !important;
+}
+
+.jssc-access-limited {
+    background: var(--jssc-warning-bg);
+    color: #d97706 !important;
+}
+
+/* ==========================================================================
+   Form Elements
+   ========================================================================== */
+
+.jssc-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.jssc-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.jssc-form-field-full {
+    grid-column: 1 / -1;
+}
+
+.jssc-form-field label {
+    font-weight: 600;
+    color: var(--jssc-gray-700);
+    font-size: 14px;
+}
+
+.jssc-form-field label .required {
+    color: var(--jssc-danger);
+    margin-left: 2px;
+}
+
+.jssc-form-field input[type="text"],
+.jssc-form-field input[type="url"],
+.jssc-form-field input[type="password"],
+.jssc-form-field input[type="number"] {
+    padding: 14px 18px;
+    border: 2px solid var(--jssc-gray-200);
+    border-radius: var(--jssc-radius);
+    font-size: 14px;
+    font-family: var(--jssc-font-sans);
+    transition: var(--jssc-transition);
+    background: var(--jssc-white);
+}
+
+.jssc-form-field input:focus {
+    outline: none;
+    border-color: var(--jssc-primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.jssc-field-hint {
+    font-size: 12px;
+    color: var(--jssc-gray-500);
+    margin: 0;
+}
+
+/* ==========================================================================
+   Input Groups
+   ========================================================================== */
+
+.jssc-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.jssc-pagination-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.jssc-pagination-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 44px;
+    border: 2px solid var(--jssc-gray-200);
+    border-radius: var(--jssc-radius);
+    background: var(--jssc-white);
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--jssc-gray-600);
+    transition: var(--jssc-transition);
+}
+
+.jssc-pagination-option:hover {
+    border-color: var(--jssc-gray-300);
+    background: var(--jssc-gray-50);
+}
+
+.jssc-pagination-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.jssc-pagination-option.active {
+    border-color: var(--jssc-primary);
+    background: var(--jssc-primary);
+    color: var(--jssc-white);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.jssc-input-suffix {
+    color: var(--jssc-gray-500);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.jssc-input-password {
+    position: relative;
+    display: flex;
+}
+
+.jssc-input-password input {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.jssc-toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--jssc-gray-400);
+    padding: 8px;
+    transition: var(--jssc-transition);
+}
+
+.jssc-toggle-password:hover {
+    color: var(--jssc-primary);
+}
+
+/* ==========================================================================
+   Toggle Switch
+   ========================================================================== */
+
+.jssc-toggle {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.jssc-toggle input {
+    display: none;
+}
+
+.jssc-toggle-slider {
+    width: 56px;
+    height: 30px;
+    background: var(--jssc-gray-300);
+    border-radius: 30px;
+    position: relative;
+    transition: var(--jssc-transition);
+}
+
+.jssc-toggle-slider::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: var(--jssc-white);
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: var(--jssc-transition);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.jssc-toggle input:checked+.jssc-toggle-slider {
+    background: var(--jssc-primary-gradient);
+}
+
+.jssc-toggle input:checked+.jssc-toggle-slider::after {
+    transform: translateX(26px);
+}
+
+.jssc-toggle-label {
+    font-weight: 600;
+    color: var(--jssc-gray-700);
+    font-size: 15px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.jssc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: var(--jssc-radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--jssc-transition);
+    border: none;
+    text-decoration: none;
+    font-family: var(--jssc-font-sans);
+}
+
+.jssc-btn .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.jssc-btn-primary {
+    background: var(--jssc-primary-gradient);
+    color: var(--jssc-white);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.jssc-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.jssc-btn-secondary {
+    background: var(--jssc-gray-100);
+    color: var(--jssc-gray-700);
+    border: 2px solid var(--jssc-gray-200);
+}
+
+.jssc-btn-secondary:hover {
+    background: var(--jssc-gray-200);
+    border-color: var(--jssc-gray-300);
+}
+
+.jssc-btn-outline {
+    background: transparent;
+    color: var(--jssc-gray-600);
+    border: 2px solid var(--jssc-gray-200);
+}
+
+.jssc-btn-outline:hover {
+    background: var(--jssc-gray-50);
+    border-color: var(--jssc-gray-300);
+    color: var(--jssc-gray-700);
+}
+
+.jssc-footer-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* ==========================================================================
+   Settings Grid (General Tab)
+   ========================================================================== */
+
+.jssc-settings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.jssc-setting-item {
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+    background: var(--jssc-gray-50);
+    border-radius: var(--jssc-radius-lg);
+    border: 2px solid transparent;
+    transition: var(--jssc-transition);
+}
+
+.jssc-setting-item:hover {
+    border-color: var(--jssc-gray-200);
+}
+
+.jssc-setting-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--jssc-primary-gradient);
+    border-radius: var(--jssc-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.jssc-setting-icon .dashicons {
+    color: var(--jssc-white);
+    font-size: 26px;
+    width: 26px;
+    height: 26px;
+}
+
+.jssc-setting-content h3 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--jssc-gray-800);
+}
+
+.jssc-setting-desc {
+    margin: 0 0 16px 0;
+    color: var(--jssc-gray-500);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Radio Cards
+   ========================================================================== */
+
+.jssc-radio-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.jssc-radio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    border: 2px solid var(--jssc-gray-200);
+    border-radius: var(--jssc-radius-lg);
+    cursor: pointer;
+    transition: var(--jssc-transition);
+    min-width: 160px;
+    text-align: center;
+    background: var(--jssc-white);
+}
+
+.jssc-radio-card:hover {
+    border-color: var(--jssc-primary-light);
+    transform: translateY(-2px);
+}
+
+.jssc-radio-card.selected {
+    border-color: var(--jssc-primary);
+    background: linear-gradient(to bottom, rgba(99, 102, 241, 0.05), transparent);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+.jssc-radio-card input {
+    display: none;
+}
+
+.jssc-radio-card-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--jssc-gray-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    transition: var(--jssc-transition);
+}
+
+.jssc-radio-card.selected .jssc-radio-card-icon {
+    background: var(--jssc-primary-gradient);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.jssc-radio-card.selected .jssc-radio-card-icon .dashicons {
+    color: var(--jssc-white);
+}
+
+.jssc-radio-card-title {
+    font-weight: 700;
+    color: var(--jssc-gray-800);
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.jssc-radio-card-desc {
+    font-size: 12px;
+    color: var(--jssc-gray-500);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   Number Input
+   ========================================================================== */
+
+.jssc-number-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.jssc-input-number-lg {
+    width: 140px;
+    padding: 14px 18px;
+    font-size: 20px;
+    font-weight: 700;
+    border: 2px solid var(--jssc-gray-200);
+    border-radius: var(--jssc-radius);
+    text-align: center;
+    color: var(--jssc-gray-800);
+    transition: var(--jssc-transition);
+}
+
+.jssc-input-number-lg:focus {
+    outline: none;
+    border-color: var(--jssc-primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.jssc-number-hint {
+    color: var(--jssc-gray-500);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   Color Settings (Style Tab)
+   ========================================================================== */
+
+.jssc-style-intro {
+    margin-bottom: 28px;
+    color: var(--jssc-gray-600);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.jssc-color-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.jssc-color-section {
+    background: var(--jssc-gray-50);
+    border-radius: var(--jssc-radius-lg);
+    padding: 24px;
+    border: 2px solid transparent;
+    transition: var(--jssc-transition);
+}
+
+.jssc-color-section:hover {
+    border-color: var(--jssc-gray-200);
+}
+
+.jssc-color-section h3 {
+    margin: 0 0 20px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--jssc-gray-800);
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--jssc-gray-200);
+}
+
+.jssc-color-row {
+    margin-bottom: 16px;
+}
+
+.jssc-color-row:last-child {
+    margin-bottom: 0;
+}
+
+.jssc-color-row label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--jssc-gray-700);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   Modal
+   ========================================================================== */
+
+.jssc-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+    animation: modal-fade-in 0.2s ease-out;
+}
+
+@keyframes modal-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.jssc-modal-content {
+    background: var(--jssc-white);
+    border-radius: var(--jssc-radius-xl);
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--jssc-shadow-xl);
+    animation: modal-slide-up 0.3s ease-out;
+}
+
+@keyframes modal-slide-up {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.jssc-modal-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    background: var(--jssc-gray-100);
+}
+
+.jssc-modal-icon .dashicons {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+}
+
+.jssc-modal-content h3 {
+    margin: 0 0 12px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--jssc-gray-800);
+}
+
+.jssc-modal-content p {
+    color: var(--jssc-gray-500);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.jssc-modal-content strong {
+    color: var(--jssc-gray-900);
+    font-weight: 700;
+    font-size: 15px;
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+
+
+.jssc-modal-content code {
+    background: var(--jssc-gray-100);
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--jssc-primary);
+    font-family: var(--jssc-font-mono);
+    font-size: 13px;
+    border: 1px solid var(--jssc-gray-200);
+    vertical-align: middle;
+}
+
+.jssc-test-data {
+    text-align: left;
+    background: var(--jssc-gray-50);
+    padding: 24px;
+    border-radius: var(--jssc-radius);
+    margin: 10px 0;
+    border: 1px solid var(--jssc-gray-200);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.jssc-test-data .jssc-data-item {
+    margin: 0;
+}
+
+.jssc-test-data strong {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 4px;
+    color: var(--jssc-gray-900);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.jssc-test-data span {
+    font-size: 15px;
+    color: var(--jssc-gray-700);
+    font-weight: 500;
+    word-break: break-word;
+}
+
+
+
+/* ==========================================================================
+   Shortcode Table
+   ========================================================================== */
+
+.jssc-shortcode-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.jssc-shortcode-table th,
+.jssc-shortcode-table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--jssc-gray-200);
+}
+
+.jssc-shortcode-table th {
+    background: var(--jssc-gray-50);
+    font-weight: 700;
+    color: var(--jssc-gray-700);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.jssc-shortcode-table tr:hover td {
+    background: var(--jssc-gray-50);
+}
+
+.jssc-shortcode-table code {
+    background: var(--jssc-primary-gradient);
+    color: var(--jssc-white);
+    padding: 6px 14px;
+    border-radius: var(--jssc-radius-sm);
+    font-size: 13px;
+    font-family: var(--jssc-font-mono);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+.jssc-spin {
+    animation: jssc-spin 1s linear infinite;
+}
+
+@keyframes jssc-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .jssc-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jssc-color-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jssc-radio-cards {
+        flex-direction: column;
+    }
+
+    .jssc-radio-card {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .jssc-settings-wrap {
+        margin: 10px;
+    }
+
+    .jssc-settings-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .jssc-nav-tabs {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .jssc-nav-tab {
+        padding: 12px 16px;
+        font-size: 13px;
+        flex: 1;
+        justify-content: center;
+    }
+
+    .jssc-setting-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .jssc-setting-icon {
+        margin: 0 auto;
+    }
+
+    .jssc-footer-actions {
+        flex-direction: column;
+    }
+
+    .jssc-footer-actions .jssc-btn {
+        width: 100%;
+    }
+
+    .jssc-status-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .jssc-connection-stats {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Toast Notifications (Matching Main Plugin)
+   ========================================================================== */
+
+.jssc-toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100001;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+}
+
+.jssc-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 22px;
+    background: var(--jssc-white) !important;
+    border-radius: var(--jssc-radius-lg) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    animation: toast-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    overflow: hidden;
+    position: relative;
+}
+
+.jssc-toast::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+.jssc-toast-success::before {
+    background: var(--jssc-success-gradient) !important;
+}
+
+.jssc-toast-error::before {
+    background: var(--jssc-danger-gradient) !important;
+}
+
+.jssc-toast-warning::before {
+    background: var(--jssc-warning-gradient) !important;
+}
+
+.jssc-toast-info::before {
+    background: var(--jssc-info-gradient) !important;
+}
+
+@keyframes toast-slide-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.jssc-toast.toast-closing {
+    animation: toast-slide-out 0.3s ease-in forwards;
+}
+
+@keyframes toast-slide-out {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.jssc-toast-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.jssc-toast-success .jssc-toast-icon {
+    background: var(--jssc-success-bg) !important;
+    color: var(--jssc-success) !important;
+}
+
+.jssc-toast-error .jssc-toast-icon {
+    background: var(--jssc-danger-bg) !important;
+    color: var(--jssc-danger) !important;
+}
+
+.jssc-toast-warning .jssc-toast-icon {
+    background: var(--jssc-warning-bg) !important;
+    color: var(--jssc-warning) !important;
+}
+
+.jssc-toast-info .jssc-toast-icon {
+    background: var(--jssc-info-bg) !important;
+    color: var(--jssc-info) !important;
+}
+
+.jssc-toast-icon .dashicons {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+.jssc-toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.jssc-toast-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--jssc-gray-800);
+    margin-bottom: 4px;
+}
+
+.jssc-toast-message {
+    font-size: 13px;
+    color: var(--jssc-gray-500);
+    line-height: 1.4;
+}
+
+.jssc-toast-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--jssc-gray-400);
+    padding: 4px;
+    transition: var(--jssc-transition);
+}
+
+.jssc-toast-close:hover {
+    color: var(--jssc-gray-600);
+}
+
+/* ==========================================================================
+   Save Settings Button - Match Main Plugin Design
+   ========================================================================== */
+
+/* Override WordPress default submit button styles */
+.jssc-settings-wrap input[type="submit"],
+.jssc-settings-wrap .button-primary,
+.jssc-settings-wrap #submit {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 14px 28px !important;
+    border-radius: var(--jssc-radius) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: var(--jssc-transition) !important;
+    border: 2px solid transparent !important;
+    text-decoration: none !important;
+    font-family: var(--jssc-font-sans) !important;
+    background: var(--jssc-primary-gradient) !important;
+    color: var(--jssc-white) !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3) !important;
+    text-shadow: none !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+.jssc-settings-wrap input[type="submit"]:hover,
+.jssc-settings-wrap .button-primary:hover,
+.jssc-settings-wrap #submit:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4) !important;
+}
+
+.jssc-settings-wrap input[type="submit"]:focus,
+.jssc-settings-wrap .button-primary:focus,
+.jssc-settings-wrap #submit:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25), 0 8px 20px rgba(99, 102, 241, 0.4) !important;
+    border-color: transparent !important;
+}
+
+/* Secondary buttons */
+.jssc-settings-wrap .button-secondary,
+.jssc-settings-wrap .button:not(.button-primary):not(.wp-color-result) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 14px 28px !important;
+    border-radius: var(--jssc-radius) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: var(--jssc-transition) !important;
+    text-decoration: none !important;
+    font-family: var(--jssc-font-sans) !important;
+    background: var(--jssc-gray-100) !important;
+    color: var(--jssc-gray-700) !important;
+    border: 2px solid var(--jssc-gray-200) !important;
+    text-shadow: none !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+.jssc-settings-wrap .button-secondary:hover,
+.jssc-settings-wrap .button:not(.button-primary):hover {
+    background: var(--jssc-gray-200) !important;
+    border-color: var(--jssc-gray-300) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Disabled state */
+.jssc-settings-wrap input[type="submit"]:disabled,
+.jssc-settings-wrap .button-primary:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* Form submit wrapper */
+.jssc-settings-wrap p.submit {
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+
+/* ==========================================================================
+   WordPress Notices Override
+   ========================================================================== */
+
+.jssc-settings-wrap .notice {
+    padding: 16px 20px;
+    border-radius: var(--jssc-radius);
+    border-left-width: 4px;
+    margin: 16px 0;
+    box-shadow: var(--jssc-shadow-sm);
+}
+
+.jssc-settings-wrap .notice-success {
+    background: var(--jssc-success-bg);
+    border-left-color: var(--jssc-success);
+}
+
+.jssc-settings-wrap .notice-error {
+    background: var(--jssc-danger-bg);
+    border-left-color: var(--jssc-danger);
+}
+
+.jssc-settings-wrap .notice-warning {
+    background: var(--jssc-warning-bg);
+    border-left-color: var(--jssc-warning);
+}
+
+.jssc-settings-wrap .notice-info {
+    background: var(--jssc-info-bg);
+    border-left-color: var(--jssc-info);
+}
+
+
+
+/* WordPress Color Picker Customization (Popup) */
+.jssc-settings-wrap .wp-picker-holder {
+    position: absolute;
+    z-index: 1000;
+}
+
+.jssc-settings-wrap .iris-picker {
+    border-radius: var(--jssc-radius) !important;
+    box-shadow: var(--jssc-shadow-lg) !important;
+    border: 1px solid var(--jssc-gray-200) !important;
+}
+
+.jssc-settings-wrap .iris-square-slider {
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   Color Picker Styles
+   ========================================================================== */
+
+/* Circular Preview */
+.jssc-settings-wrap .wp-picker-container .wp-color-result.button,
+.jssc-settings-wrap .wp-picker-container .wp-color-result {
+    border-radius: 50% !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    padding: 0 !important;
+    margin: 5px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    vertical-align: middle;
+    border: 1px solid var(--jssc-gray-200) !important;
+}
+
+.jssc-settings-wrap .wp-picker-container .wp-color-result-text {
+    display: none !important;
+}
+
+.jssc-settings-wrap .wp-picker-container {
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+.jssc-settings-wrap .wp-picker-input-wrap {
+    margin-right: 10px;
+}
+
+/* ==========================================================================
+   Pagination Options
+   ========================================================================== */
+
+.jssc-pagination-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.jssc-pagination-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: 1px solid var(--jssc-gray-200);
+    border-radius: var(--jssc-radius);
+    background: var(--jssc-white);
+    color: var(--jssc-gray-700);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--jssc-transition);
+    min-width: 60px;
+}
+
+.jssc-pagination-option:hover {
+    border-color: var(--jssc-gray-300);
+    background: var(--jssc-gray-50);
+    color: var(--jssc-gray-900);
+}
+
+.jssc-pagination-option input {
+    display: none;
+}
+
+.jssc-pagination-option.active {
+    border-color: var(--jssc-primary);
+    background: var(--jssc-primary);
+    color: var(--jssc-white);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+/* Chip Selection (Radio Buttons as Chips) */
+.jssc-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.jssc-chip-label {
+    cursor: pointer;
+    position: relative;
+}
+
+.jssc-chip-label input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.jssc-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 40px;
+    padding: 0 16px;
+    background: var(--jssc-white);
+    border: 2px solid var(--jssc-gray-200);
+    border-radius: var(--jssc-radius);
+    color: var(--jssc-gray-600);
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--jssc-transition);
+    user-select: none;
+}
+
+.jssc-chip-label:hover .jssc-chip {
+    border-color: var(--jssc-gray-300);
+    background: var(--jssc-gray-50);
+    transform: translateY(-1px);
+}
+
+.jssc-chip-label input:checked+.jssc-chip {
+    background: var(--jssc-primary);
+    border-color: var(--jssc-primary);
+    color: var(--jssc-white);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+.jssc-chip-label input:focus+.jssc-chip {
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* Typography Section Improvements */
+.jssc-typography-section {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--jssc-gray-200);
+}
+
+.jssc-typography-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.jssc-typography-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--jssc-gray-800);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.jssc-typography-title .dashicons {
+    color: var(--jssc-primary);
+    background: rgba(99, 102, 241, 0.1);
+    padding: 5px;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+
+.jssc-toast-container {
+    position: fixed;
+    top: 40px;
+    right: 20px;
+    z-index: 9999999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.jssc-toast {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--jss-white);
+    border-radius: var(--jss-radius);
+    box-shadow: var(--jss-shadow-xl);
+    min-width: 320px;
+    max-width: 420px;
+    pointer-events: auto;
+    animation: jssc-slideInRight 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.jssc-toast-fadeout {
+    animation: jssc-slideOutRight 0.3s ease forwards;
+}
+
+.jssc-toast::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.jssc-toast-success::before {
+    background: var(--jss-success);
+}
+
+.jssc-toast-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--jss-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.jssc-toast-success .jssc-toast-icon {
+    background: var(--jss-success-bg);
+}
+
+.jssc-toast-success .jssc-toast-icon .dashicons {
+    color: var(--jss-success);
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+.jssc-toast-content {
+    flex: 1;
+}
+
+.jssc-toast-content h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--jss-gray-900);
+    line-height: 1.4;
+}
+
+.jssc-toast-content p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--jss-gray-500);
+    line-height: 1.4;
+}
+
+.jssc-toast-close {
+    background: none;
+    border: none;
+    padding: 4px;
+    color: var(--jss-gray-400);
+    cursor: pointer;
+    border-radius: var(--jss-radius-sm);
+    transition: var(--jss-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jssc-toast-close:hover {
+    background: var(--jss-gray-100);
+    color: var(--jss-gray-600);
+}
+
+@keyframes jssc-slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes jssc-slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* ==========================================================================
+   Color Picker
+   ========================================================================== */
+
+.jssc-color-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.jssc-color-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--jss-gray-800);
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--jss-gray-200);
+}
+
+.jssc-color-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.jssc-color-row label {
+    width: 200px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--jss-gray-700);
+}
+
+.jssc-color-row .wp-picker-container {
+    flex: 1;
+}
+
+.jssc-style-actions {
+    display: flex;
+    gap: 10px;
+}
